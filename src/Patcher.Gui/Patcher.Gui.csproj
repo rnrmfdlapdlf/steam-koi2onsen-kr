@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>KoiKoiKoreanPatcher</AssemblyName>
+    <RootNamespace>KoiKoiKR.Patcher.Gui</RootNamespace>
+    <AssemblyTitle>사랑이 오는 온천 이야기 한글패치</AssemblyTitle>
+    <Product>사랑이 오는 온천 이야기 한글패치</Product>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Patcher.Core를 exe 안에 함께 컴파일한다 (배포 폴더에 dll을 늘어놓지 않기 위해). -->
+    <Compile Include="..\Patcher.Core\*.cs" Link="Core\%(Filename)%(Extension)" />
+    <Compile Include="..\Shared\ConfigDefaults.cs" Link="Shared\ConfigDefaults.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Mono.Cecil은 컴파일에만 쓰고 출력 폴더로는 복사하지 않는다. 실행할 때는 exe 안의 리소스에서 읽는다 (Program.cs). -->
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" ExcludeAssets="runtime" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(NuGetPackageRoot)mono.cecil\0.11.6\lib\net40\Mono.Cecil.dll" LogicalName="Embedded.Mono.Cecil.dll" Visible="false" />
+    <EmbeddedResource Include="$(NuGetPackageRoot)mono.cecil\0.11.6\lib\net40\Mono.Cecil.Rocks.dll" LogicalName="Embedded.Mono.Cecil.Rocks.dll" Visible="false" />
+  </ItemGroup>
+</Project>

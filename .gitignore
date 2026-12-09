@@ -1,0 +1,5 @@
+# 빌드 산출물
+bin/
+obj/
+# 내 PC 전용 경로 설정
+src/LocalPaths.props

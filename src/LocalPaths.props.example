@@ -1,0 +1,7 @@
+<Project>
+  <!-- LocalPaths.props 로 복사한 뒤 자기 PC의 게임 경로로 바꿔서 사용 -->
+  <PropertyGroup>
+    <GameManagedDir>C:\Program Files (x86)\Steam\steamapps\common\KoiKoiMonogatariVR\KoiKoiMonogatariVR_Data\Managed</GameManagedDir>
+    <GameRoot>C:\Program Files (x86)\Steam\steamapps\common\KoiKoiMonogatariVR</GameRoot>
+  </PropertyGroup>
+</Project>

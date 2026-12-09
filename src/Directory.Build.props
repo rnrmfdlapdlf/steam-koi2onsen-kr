@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <!-- 배포물에 로컬 절대 경로가 남지 않게 -->
+    <PathMap>$(MSBuildThisFileDirectory)=/src/</PathMap>
+    <DebugType>embedded</DebugType>
+    <!-- 배포 버전 하나로 맞추기: BuildRelease.ps1이 -p:PatchVersion=vYYMMDD 로 넘긴다. 없으면 오늘 날짜. -->
+    <PatchVersion Condition="'$(PatchVersion)' == ''">v$([System.DateTime]::Now.ToString('yyMMdd'))</PatchVersion>
+    <InformationalVersion>$(PatchVersion)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>Gideon</Company>
+    <Copyright>Copyright (c) 2026 Gideon</Copyright>
+  </PropertyGroup>
+</Project>
